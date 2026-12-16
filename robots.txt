@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kayumov.uz/sitemap.xml
+Sitemap: https://kayumovpro.uz/sitemap.xml
