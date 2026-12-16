@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RUN.UZ — O'zbekiston Marafonlari va Sport Platformasi | kayumov.uz</title>
+  <meta name="description" content="O'zbekiston bo'ylab yugurish marafonlari taqvimi, sovrinlar, shaxsiy kabinet va hududlar kesimida sport turlarini qidirish platformasi." />
+  <meta name="keywords" content="marafon uzbekistan, yugurish marafoni, toshkent marafon, samarqand marafon, sport platformasi, kayumov.uz" />
+  <meta name="author" content="Kayumov Sultonbek Rustamjonovich" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://kayumov.uz/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kayumov.uz/" />
+  <meta property="og:title" content="RUN.UZ — O'zbekiston Marafonlari va Sport Platformasi" />
+  <meta property="og:description" content="Yaqinda bo'ladigan marafonlar, masofalar, mukofotlar va O'zbekistonning barcha hududlaridagi sport turlari." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .carousel-track {
+      transition: transform 0.65s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .tab-active {
+      background-color: #0F766E;
+      color: #FFFFFF;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-teal-700 selection:text-white">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="#top" onclick="switchView('main')" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-teal-700 flex items-center justify-center text-white font-extrabold text-lg shadow-sm">
+          R
+        </div>
+        <div>
+          <span class="font-extrabold text-lg tracking-tight text-slate-900">RUN<span class="text-teal-700">.UZ</span></span>
+          <span class="hidden sm:inline-block text-[11px] font-medium text-slate-400 ml-1.5">kayumov.uz</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-600">
+        <a href="#marathons" onclick="switchView('main')" data-i18n="nav_marathons" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-teal-700 transition">Marafonlar</a>
+        <a href="#prizes" onclick="switchView('main')" data-i18n="nav_prizes" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-teal-700 transition">Yutuqlar</a>
+        <a href="#news" onclick="switchView('main')" data-i18n="nav_news" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-teal-700 transition">Yangiliklar</a>
+        <a href="#other-sports" onclick="switchView('main')" data-i18n="nav_other_sports" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-teal-700 transition">Boshqa sportlar</a>
+        <button onclick="switchView('admin')" id="navAdminBtn" data-i18n="nav_admin" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-teal-700 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-teal-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          <span>Admin Panel</span>
+        </button>
+      </nav>
+
+      <!-- Right Controls: Language + Cabinet/Auth -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Language Switcher -->
+        <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200 text-xs font-semibold">
+          <button onclick="setLanguage('uz')" id="lang-uz" class="px-2.5 py-1 rounded-md transition tab-active">O'Z</button>
+          <button onclick="setLanguage('en')" id="lang-en" class="px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition">EN</button>
+          <button onclick="setLanguage('ru')" id="lang-ru" class="px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition">RU</button>
+        </div>
+
+        <!-- User Action Button -->
+        <button id="authHeaderBtn" onclick="openAuthOrCabinet()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          <span id="authHeaderText" data-i18n="btn_login">Kirish / Kabinet</span>
+        </button>
+
+        <!-- Mobile menu button -->
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 py-3 space-y-1 text-sm font-medium text-slate-700">
+      <a href="#marathons" onclick="switchView('main'); toggleMobileMenu()" data-i18n="nav_marathons" class="block px-3 py-2 rounded-lg hover:bg-slate-50">Marafonlar</a>
+      <a href="#prizes" onclick="switchView('main'); toggleMobileMenu()" data-i18n="nav_prizes" class="block px-3 py-2 rounded-lg hover:bg-slate-50">Yutuqlar</a>
+      <a href="#news" onclick="switchView('main'); toggleMobileMenu()" data-i18n="nav_news" class="block px-3 py-2 rounded-lg hover:bg-slate-50">Yangiliklar</a>
+      <a href="#other-sports" onclick="switchView('main'); toggleMobileMenu()" data-i18n="nav_other_sports" class="block px-3 py-2 rounded-lg hover:bg-slate-50">Boshqa sportlar</a>
+      <button onclick="switchView('admin'); toggleMobileMenu()" data-i18n="nav_admin" class="w-full text-left px-3 py-2 rounded-lg text-teal-700 font-semibold hover:bg-teal-50">Admin Panel</button>
+    </div>
+  </header>
+
+  <!-- MAIN PUBLIC VIEW -->
+  <main id="mainView" class="flex-1">
+
+    <!-- HERO SECTION + HORIZONTAL MARATHON CAROUSEL -->
+    <section id="top" class="pt-6 pb-12 sm:pt-10 sm:pb-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Hero Text Header -->
+        <div class="max-w-3xl mb-8">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-semibold mb-4">
+            <span class="w-2 h-2 rounded-full bg-teal-600"></span>
+            <span data-i18n="hero_badge">O'zbekiston Milliy Yugurish va Sport Platformasi</span>
+          </div>
+          <h1 data-i18n="hero_title" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+            O'zbekiston bo'ylab yugurish marafonlari va sport harakati
+          </h1>
+          <p data-i18n="hero_subtitle" class="mt-3 text-base sm:text-lg text-slate-600 leading-relaxed">
+            Shaxsiy kabinet oching, yaqinlashib kelayotgan marafonlarga ro'yxatdan o'ting, sovrinlarni kuzating va barcha hududlardagi sport majmualarini toping.
+          </p>
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <button onclick="openAuthOrCabinet()" data-i18n="hero_cta_primary" class="px-5 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm shadow-sm transition">
+              Shaxsiy kabinet ochish
+            </button>
+            <a href="#marathons" data-i18n="hero_cta_secondary" class="px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold text-sm transition">
+              Marafonlar taqvimi
+            </a>
+          </div>
+        </div>
+
+        <!-- Smooth Sliding Marathon Carousel -->
+        <div class="relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-200 shadow-sm">
+          <div id="carouselTrack" class="carousel-track flex">
+            <!-- Slide 1 -->
+            <div class="w-full shrink-0 relative h-[320px] sm:h-[420px]">
+              <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=1400&q=80" alt="Tashkent International Marathon" class="w-full h-full object-cover opacity-75">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/35 to-transparent flex flex-col justify-end p-6 sm:p-10">
+                <span class="inline-block w-fit px-3 py-1 rounded-md bg-teal-600/90 text-white text-xs font-semibold mb-2">Toshkent • 42.2 km / 21.1 km / 10 km</span>
+                <h2 data-i18n="slide1_title" class="text-xl sm:text-3xl font-bold text-white">Toshkent Xalqaro Bahor Marafoni</h2>
+                <p data-i18n="slide1_desc" class="text-slate-200 text-sm sm:text-base mt-1 max-w-2xl">Yangi O'zbekiston bog'idan start oluvchi xalqaro darajadagi yugurish musobaqasi va umumiy 250 mln so'mlik mukofot jamg'armasi.</p>
+              </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="w-full shrink-0 relative h-[320px] sm:h-[420px]">
+              <img src="https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?auto=format&fit=crop&w=1400&q=80" alt="Samarkand Marathon" class="w-full h-full object-cover opacity-75">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/35 to-transparent flex flex-col justify-end p-6 sm:p-10">
+                <span class="inline-block w-fit px-3 py-1 rounded-md bg-teal-600/90 text-white text-xs font-semibold mb-2">Samarqand • 21.1 km / 10 km / 5 km</span>
+                <h2 data-i18n="slide2_title" class="text-xl sm:text-3xl font-bold text-white">Samarkand Half Marathon — Registon yo'nalishi</h2>
+                <p data-i18n="slide2_desc" class="text-slate-200 text-sm sm:text-base mt-1 max-w-2xl">Tarixiy obidalar bo'ylab unutilmas yugurish trassasi va barcha finisherlar uchun maxsus esdalik medallari.</p>
+              </div>
+            </div>
+            <!-- Slide 3 -->
+            <div class="w-full shrink-0 relative h-[320px] sm:h-[420px]">
+              <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=1400&q=80" alt="Fergana Valley Run" class="w-full h-full object-cover opacity-75">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/35 to-transparent flex flex-col justify-end p-6 sm:p-10">
+                <span class="inline-block w-fit px-3 py-1 rounded-md bg-teal-600/90 text-white text-xs font-semibold mb-2">Farg'ona • 15 km / 5 km / 3 km</span>
+                <h2 data-i18n="slide3_title" class="text-xl sm:text-3xl font-bold text-white">Farg'ona Vodiysi Salomatlik Yugurishi</h2>
+                <p data-i18n="slide3_desc" class="text-slate-200 text-sm sm:text-base mt-1 max-w-2xl">Oila va yoshlar uchun qulay masofalar, professional sport soatlari va qimmatbaho sovg'alar.</p>
+              </div>
+            </div>
+            <!-- Slide 4 -->
+            <div class="w-full shrink-0 relative h-[320px] sm:h-[420px]">
+              <img src="https://images.unsplash.com/photo-1502904550040-7534597429ae?auto=format&fit=crop&w=1400&q=80" alt="Zaamin Ultra Trail" class="w-full h-full object-cover opacity-75">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/35 to-transparent flex flex-col justify-end p-6 sm:p-10">
+                <span class="inline-block w-fit px-3 py-1 rounded-md bg-teal-600/90 text-white text-xs font-semibold mb-2">Jizzax (Zomin) • 50 km / 21 km / 10 km</span>
+                <h2 data-i18n="slide4_title" class="text-xl sm:text-3xl font-bold text-white">Zomin Tog' Ultra-Marafoni</h2>
+                <p data-i18n="slide4_desc" class="text-slate-200 text-sm sm:text-base mt-1 max-w-2xl">Dengiz sathidan 2000 metr balandlikdagi archazorlar oralab o'tadigan eng yirik trail-yugurish musobaqasi.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Carousel Controls -->
+          <button onclick="prevSlide()" aria-label="Previous" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/85 hover:bg-white text-slate-900 flex items-center justify-center shadow transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <button onclick="nextSlide()" aria-label="Next" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/85 hover:bg-white text-slate-900 flex items-center justify-center shadow transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </button>
+
+          <!-- Indicators -->
+          <div class="absolute bottom-4 right-6 flex items-center gap-2">
+            <button onclick="goToSlide(0)" class="slide-dot w-6 h-1.5 rounded-full bg-white transition"></button>
+            <button onclick="goToSlide(1)" class="slide-dot w-2.5 h-1.5 rounded-full bg-white/50 transition"></button>
+            <button onclick="goToSlide(2)" class="slide-dot w-2.5 h-1.5 rounded-full bg-white/50 transition"></button>
+            <button onclick="goToSlide(3)" class="slide-dot w-2.5 h-1.5 rounded-full bg-white/50 transition"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UPCOMING MARATHONS SECTION -->
+    <section id="marathons" class="py-12 bg-white border-y border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span data-i18n="sec_marathons_tag" class="text-xs font-bold uppercase tracking-wider text-teal-700">Taqvim 2026–2027</span>
+            <h2 data-i18n="sec_marathons_title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Yaqinda bo'ladigan marafonlar</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="filterMarathons('all')" class="m-filter px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-teal-700 text-white" data-filter="all" data-i18n="filter_all">Barchasi</button>
+            <button onclick="filterMarathons('short')" class="m-filter px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200" data-filter="short">3–10 km</button>
+            <button onclick="filterMarathons('half')" class="m-filter px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200" data-filter="half">21.1 km</button>
+            <button onclick="filterMarathons('full')" class="m-filter px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200" data-filter="full">42.2+ km</button>
+          </div>
+        </div>
+
+        <div id="marathonsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIZES & REWARDS SECTION -->
+    <section id="prizes" class="py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-8">
+          <span data-i18n="sec_prizes_tag" class="text-xs font-bold uppercase tracking-wider text-teal-700">Mukofot jamg'armasi</span>
+          <h2 data-i18n="sec_prizes_title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Marafonlarda ajratilgan yutuqlar</h2>
+          <p data-i18n="sec_prizes_desc" class="text-slate-600 text-sm sm:text-base mt-2">Har bir masofa g'oliblari pul mukofotlari, homiylar sovg'alari va barcha marraga yetib kelgan ishtirokchilar maxsus medallar bilan taqdirlanadi.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center font-extrabold text-lg mb-4">1</div>
+            <h3 data-i18n="prize_1_title" class="font-bold text-lg text-slate-900">1-o'rin (Mutlaq g'olib)</h3>
+            <p class="text-2xl font-extrabold text-teal-700 mt-2">30 000 000 UZS</p>
+            <p data-i18n="prize_1_desc" class="text-xs text-slate-500 mt-2 leading-relaxed">Oltin kubok, chempionlik diplomi va xalqaro musobaqaga yo'llanma.</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-700 border border-slate-200 flex items-center justify-center font-extrabold text-lg mb-4">2</div>
+            <h3 data-i18n="prize_2_title" class="font-bold text-lg text-slate-900">2-o'rin (Kumush medal)</h3>
+            <p class="text-2xl font-extrabold text-teal-700 mt-2">20 000 000 UZS</p>
+            <p data-i18n="prize_2_desc" class="text-xs text-slate-500 mt-2 leading-relaxed">Kumush medal, professional yugurish krossovkasi va sertifikat.</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-orange-50 text-orange-700 border border-orange-200 flex items-center justify-center font-extrabold text-lg mb-4">3</div>
+            <h3 data-i18n="prize_3_title" class="font-bold text-lg text-slate-900">3-o'rin (Bronza medal)</h3>
+            <p class="text-2xl font-extrabold text-teal-700 mt-2">10 000 000 UZS</p>
+            <p data-i18n="prize_3_desc" class="text-xs text-slate-500 mt-2 leading-relaxed">Bronza medal, sport GPS-soati va homiylar vaucheri.</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-teal-50 text-teal-700 border border-teal-200 flex items-center justify-center font-extrabold text-sm mb-4">ALL</div>
+            <h3 data-i18n="prize_4_title" class="font-bold text-lg text-slate-900">Finisher to'plami</h3>
+            <p data-i18n="prize_4_val" class="text-xl font-extrabold text-teal-700 mt-2">Barcha ishtirokchilarga</p>
+            <p data-i18n="prize_4_desc" class="text-xs text-slate-500 mt-2 leading-relaxed">Shaxsiy BIB raqami, rasmiy futbolka, elektron natija va finisher medali.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OTHER SPORTS SEARCH ACROSS UZBEKISTAN -->
+    <section id="other-sports" class="py-12 bg-white border-y border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-8">
+          <span data-i18n="sec_sports_tag" class="text-xs font-bold uppercase tracking-wider text-teal-700">O'zbekiston bo'ylab qidiruv</span>
+          <h2 data-i18n="sec_sports_title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Boshqa sportlar</h2>
+          <p data-i18n="sec_sports_desc" class="text-slate-600 text-sm sm:text-base mt-2">Sport turini kiriting yoki tanlang — O'zbekistonning qaysi shahar va viloyatida nechta sport majmuasi hamda klub borligini ko'ring.</p>
+        </div>
+
+        <!-- Search & Quick Tags -->
+        <div class="bg-slate-50 p-5 sm:p-6 rounded-2xl border border-slate-200 mb-8">
+          <div class="flex flex-col sm:flex-row gap-3">
+            <div class="relative flex-1">
+              <input id="sportSearchInput" oninput="renderOtherSports()" type="text" placeholder="Sport turini yozing (masalan: Futbol, Suzish, Dzyudo, Tennis, Basketbol)..." class="w-full pl-10 pr-4 py-3 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-teal-700">
+              <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+            <select id="regionFilterSelect" onchange="renderOtherSports()" class="px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm text-slate-700 focus:outline-none focus:border-teal-700">
+              <option value="all" data-i18n="all_regions">Barcha shahar va viloyatlar (14)</option>
+              <option value="Toshkent shahri">Toshkent shahri</option>
+              <option value="Samarqand">Samarqand</option>
+              <option value="Farg'ona">Farg'ona</option>
+              <option value="Andijon">Andijon</option>
+              <option value="Namangan">Namangan</option>
+              <option value="Buxoro">Buxoro</option>
+              <option value="Xorazm">Xorazm</option>
+              <option value="Qashqadaryo">Qashqadaryo</option>
+              <option value="Surxondaryo">Surxondaryo</option>
+              <option value="Jizzax">Jizzax</option>
+              <option value="Sirdaryo">Sirdaryo</option>
+              <option value="Navoiy">Navoiy</option>
+              <option value="Toshkent viloyati">Toshkent viloyati</option>
+              <option value="Qoraqalpog'iston">Qoraqalpog'iston</option>
+            </select>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 mt-4">
+            <span class="text-xs font-medium text-slate-500 mr-1" data-i18n="popular_sports">Ommabop:</span>
+            <button onclick="quickSelectSport('Futbol')" class="px-3 py-1 rounded-lg bg-white border border-slate-200 hover:border-teal-600 text-xs font-semibold text-slate-700 transition">Futbol</button>
+            <button onclick="quickSelectSport('Suzish')" class="px-3 py-1 rounded-lg bg-white border border-slate-200 hover:border-teal-600 text-xs font-semibold text-slate-700 transition">Suzish</button>
+            <button onclick="quickSelectSport('Dzyudo')" class="px-3 py-1 rounded-lg bg-white border border-slate-200 hover:border-teal-600 text-xs font-semibold text-slate-700 transition">Dzyudo</button>
+            <button onclick="quickSelectSport('Tennis')" class="px-3 py-1 rounded-lg bg-white border border-slate-200 hover:border-teal-600 text-xs font-semibold text-slate-700 transition">Tennis</button>
+            <button onclick="quickSelectSport('Basketbol')" class="px-3 py-1 rounded-lg bg-white border border-slate-200 hover:border-teal-600 text-xs font-semibold text-slate-700 transition">Basketbol</button>
+            <button onclick="quickSelectSport('Velosport')" class="px-3 py-1 rounded-lg bg-white border border-slate-200 hover:border-teal-600 text-xs font-semibold text-slate-700 transition">Velosport</button>
+          </div>
+        </div>
+
+        <!-- Summary banner -->
+        <div id="sportsSummaryBanner" class="mb-6 p-4 rounded-xl bg-teal-50 border border-teal-200 flex flex-wrap items-center justify-between gap-2 text-sm text-teal-900 font-medium">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Regions Results Grid -->
+        <div id="otherSportsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SPORTS NEWS SECTION -->
+    <section id="news" class="py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <span data-i18n="sec_news_tag" class="text-xs font-bold uppercase tracking-wider text-teal-700">Dolzarb xabarlar</span>
+          <h2 data-i18n="sec_news_title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Sport yangiliklari</h2>
+        </div>
+
+        <div id="newsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ADMIN PANEL VIEW -->
+  <section id="adminView" class="hidden flex-1 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Top Bar -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200 text-xs font-bold">ADMIN PANEL</span>
+          <h1 data-i18n="admin_title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Platforma va foydalanuvchilar statistikasi</h1>
+          <p data-i18n="admin_subtitle" class="text-sm text-slate-600 mt-1">Barcha ro'yxatdan o'tgan ishtirokchilar, hududlar kesimidagi faollik va marafon ko'rsatkichlari.</p>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button onclick="exportUsersCSV()" class="px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+            CSV yuklab olish
+          </button>
+          <button onclick="switchView('main')" data-i18n="admin_back" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-semibold transition">
+            Saytga qaytish
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-6">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <p data-i18n="kpi_users" class="text-xs font-semibold text-slate-500 uppercase">Jami foydalanuvchilar</p>
+          <p id="kpiTotalUsers" class="text-3xl font-extrabold text-slate-900 mt-2">0</p>
+          <span class="inline-block text-xs text-teal-700 font-semibold mt-1">+14.8% o'tgan oyga nisbatan</span>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <p data-i18n="kpi_runners" class="text-xs font-semibold text-slate-500 uppercase">Marafon ishtirokchilari</p>
+          <p id="kpiActiveRunners" class="text-3xl font-extrabold text-teal-700 mt-2">0</p>
+          <span class="inline-block text-xs text-slate-500 mt-1">Tasdiqlangan BIB egalari</span>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <p data-i18n="kpi_distance" class="text-xs font-semibold text-slate-500 uppercase">Umumiy masofa (km)</p>
+          <p id="kpiTotalKm" class="text-3xl font-extrabold text-slate-900 mt-2">0 km</p>
+          <span class="inline-block text-xs text-slate-500 mt-1">Barcha yozilgan masofalar</span>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <p data-i18n="kpi_clubs" class="text-xs font-semibold text-slate-500 uppercase">Boshqa sportlar a'zolari</p>
+          <p id="kpiSportMembers" class="text-3xl font-extrabold text-slate-900 mt-2">0</p>
+          <span class="inline-block text-xs text-teal-700 font-semibold mt-1">14 ta hudud bo'ylab</span>
+        </div>
+      </div>
+
+      <!-- Visual Analytics Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+        <!-- Regional Distribution -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <h3 data-i18n="chart_regions" class="font-bold text-base text-slate-900 mb-4">Hududlar bo'yicha foydalanuvchilar taqsimoti</h3>
+          <div id="regionBarsContainer" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Distance Breakdown -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <h3 data-i18n="chart_distances" class="font-bold text-base text-slate-900 mb-4">Marafon masofalari bo'yicha ulush</h3>
+          <div id="distanceBarsContainer" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Users Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm mt-6 overflow-hidden">
+        <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h3 data-i18n="admin_table_title" class="font-bold text-base text-slate-900">Barcha foydalanuvchilar ro'yxati</h3>
+          <div class="flex flex-wrap gap-2">
+            <input id="adminSearchInput" oninput="renderAdminDashboard()" type="text" placeholder="Ism, BIB, telefon yoki shahar..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-teal-700">
+            <select id="adminStatusFilter" onchange="renderAdminDashboard()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm text-slate-700 focus:outline-none focus:border-teal-700">
+              <option value="all">Barcha holatlar</option>
+              <option value="Tasdiqlangan">Tasdiqlangan</option>
+              <option value="Kutilmoqda">Kutilmoqda</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500">
+                <th class="py-3 px-4">BIB</th>
+                <th class="py-3 px-4">F.I.Sh</th>
+                <th class="py-3 px-4">Telefon & Email</th>
+                <th class="py-3 px-4">Hudud</th>
+                <th class="py-3 px-4">Marafon / Masofa</th>
+                <th class="py-3 px-4">Holat</th>
+                <th class="py-3 px-4 text-right">Amal</th>
+              </tr>
+            </thead>
+            <tbody id="adminUsersTableBody" class="divide-y divide-slate-100 text-sm">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+        <div>
+          <span class="font-extrabold text-lg text-slate-900">RUN<span class="text-teal-700">.UZ</span></span>
+          <p data-i18n="footer_tagline" class="text-xs text-slate-500 mt-1">O'zbekiston yugurish marafonlari va ommaviy sport platformasi — kayumov.uz</p>
+        </div>
+        <div class="flex flex-wrap gap-4 text-xs font-medium text-slate-600">
+          <a href="#marathons" onclick="switchView('main')" data-i18n="nav_marathons" class="hover:text-teal-700">Marafonlar</a>
+          <a href="#prizes" onclick="switchView('main')" data-i18n="nav_prizes" class="hover:text-teal-700">Yutuqlar</a>
+          <a href="#news" onclick="switchView('main')" data-i18n="nav_news" class="hover:text-teal-700">Yangiliklar</a>
+          <a href="#other-sports" onclick="switchView('main')" data-i18n="nav_other_sports" class="hover:text-teal-700">Boshqa sportlar</a>
+          <button onclick="switchView('admin')" data-i18n="nav_admin" class="hover:text-teal-700">Admin Panel</button>
+        </div>
+      </div>
+
+      <!-- Creator Attribution -->
+      <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
+        <span>© 2026 kayumov.uz — RUN.UZ</span>
+        <span data-i18n="creator_credit">Platforma yaratuvchisi: Kayumov Sultonbek Rustamjonovich</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- REGISTRATION / LOGIN MODAL -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 border border-slate-200 shadow-xl relative">
+      <button onclick="closeModal('authModal')" class="absolute right-4 top-4 text-slate-400 hover:text-slate-700">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center font-bold mb-3">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+      </div>
+      <h3 data-i18n="modal_auth_title" class="text-xl font-extrabold text-slate-900">Platformaga kirish</h3>
+      <p data-i18n="modal_auth_desc" class="text-xs text-slate-500 mt-1">Ma'lumotlaringizni kiriting — siz uchun shaxsiy kabinet va BIB yuguruvchi pasporti avtomatik yaratiladi.</p>
+
+      <form onsubmit="handleAuthSubmit(event)" class="mt-4 space-y-3.5">
+        <div>
+          <label data-i18n="lbl_fname" class="block text-xs font-semibold text-slate-700 mb-1">Ism</label>
+          <input id="regFirstName" required type="text" placeholder="Sultonbek" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-teal-700">
+        </div>
+        <div>
+          <label data-i18n="lbl_lname" class="block text-xs font-semibold text-slate-700 mb-1">Familiya</label>
+          <input id="regLastName" required type="text" placeholder="Kayumov" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-teal-700">
+        </div>
+        <div>
+          <label data-i18n="lbl_phone" class="block text-xs font-semibold text-slate-700 mb-1">Telefon nomer</label>
+          <input id="regPhone" required type="tel" placeholder="+998 90 123 45 67" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-teal-700">
+        </div>
+        <div>
+          <label data-i18n="lbl_email" class="block text-xs font-semibold text-slate-700 mb-1">Email manzil</label>
+          <input id="regEmail" required type="email" placeholder="runner@kayumov.uz" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-teal-700">
+        </div>
+        <div>
+          <label data-i18n="lbl_region" class="block text-xs font-semibold text-slate-700 mb-1">Hudud</label>
+          <select id="regRegion" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-teal-700">
+            <option value="Toshkent shahri">Toshkent shahri</option>
+            <option value="Farg'ona">Farg'ona</option>
+            <option value="Samarqand">Samarqand</option>
+            <option value="Andijon">Andijon</option>
+            <option value="Namangan">Namangan</option>
+            <option value="Buxoro">Buxoro</option>
+            <option value="Xorazm">Xorazm</option>
+            <option value="Qashqadaryo">Qashqadaryo</option>
+            <option value="Surxondaryo">Surxondaryo</option>
+            <option value="Jizzax">Jizzax</option>
+            <option value="Sirdaryo">Sirdaryo</option>
+            <option value="Navoiy">Navoiy</option>
+            <option value="Toshkent viloyati">Toshkent viloyati</option>
+            <option value="Qoraqalpog'iston">Qoraqalpog'iston</option>
+          </select>
+        </div>
+
+        <button type="submit" data-i18n="btn_create_cabinet" class="w-full py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm shadow-sm transition mt-2">
+          Shaxsiy kabinetga kirish
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PERSONAL CABINET MODAL -->
+  <div id="cabinetModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-7 border border-slate-200 shadow-xl relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeModal('cabinetModal')" class="absolute right-4 top-4 text-slate-400 hover:text-slate-700">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <!-- Runner BIB Passport Card -->
+      <div class="rounded-2xl bg-teal-800 text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] uppercase tracking-widest text-teal-200 font-semibold">RUN.UZ RUNNER PASSPORT</span>
+          <h3 id="cabFullName" class="text-xl sm:text-2xl font-extrabold mt-1">Sultonbek Kayumov</h3>
+          <p id="cabContact" class="text-xs text-teal-100 mt-1">+998 90 123 45 67 • runner@kayumov.uz</p>
+          <span id="cabRegionBadge" class="inline-block mt-2 px-2.5 py-0.5 rounded-md bg-teal-900/70 text-teal-100 text-xs font-medium">Farg'ona</span>
+        </div>
+        <div class="bg-white text-slate-900 rounded-xl px-4 py-3 text-center shrink-0">
+          <span class="block text-[10px] font-bold uppercase text-slate-400">BIB RAQAM</span>
+          <span id="cabBib" class="text-2xl font-extrabold text-teal-700 tracking-wider">UZ-1042</span>
+        </div>
+      </div>
+
+      <!-- User Stats -->
+      <div class="grid grid-cols-3 gap-3 mt-4">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
+          <span class="block text-xs text-slate-500" data-i18n="cab_stat_marathons">Marafonlar</span>
+          <span id="cabMarathonCount" class="text-lg font-extrabold text-slate-900">0</span>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
+          <span class="block text-xs text-slate-500" data-i18n="cab_stat_km">Umumiy masofa</span>
+          <span id="cabTotalKm" class="text-lg font-extrabold text-teal-700">0 km</span>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
+          <span class="block text-xs text-slate-500" data-i18n="cab_stat_clubs">Sport klublar</span>
+          <span id="cabClubCount" class="text-lg font-extrabold text-slate-900">0</span>
+        </div>
+      </div>
+
+      <!-- Joined Marathons List -->
+      <div class="mt-5">
+        <h4 data-i18n="cab_my_marathons" class="font-bold text-sm text-slate-900 mb-2">Ro'yxatdan o'tgan marafonlarim</h4>
+        <div id="cabMarathonsList" class="space-y-2 text-sm">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Joined Other Sports Clubs -->
+      <div class="mt-5">
+        <h4 data-i18n="cab_my_clubs" class="font-bold text-sm text-slate-900 mb-2">A'zo bo'lgan sport seksiyalarim</h4>
+        <div id="cabClubsList" class="space-y-2 text-sm">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-slate-200 flex justify-between items-center">
+        <button onclick="logoutUser()" data-i18n="btn_logout" class="text-xs font-semibold text-rose-600 hover:text-rose-700">Chiqish</button>
+        <button onclick="closeModal('cabinetModal')" data-i18n="btn_close" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold">Yopish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium border border-slate-700">
+  </div>
+
+  <script>
+    // --- TRANSLATIONS (UZ / EN / RU) ---
+    const translations = {
+      uz: {
+        nav_marathons: "Marafonlar",
+        nav_prizes: "Yutuqlar",
+        nav_news: "Yangiliklar",
+        nav_other_sports: "Boshqa sportlar",
+        nav_admin: "Admin Panel",
+        btn_login: "Kirish / Kabinet",
+        hero_badge: "O'zbekiston Milliy Yugurish va Sport Platformasi",
+        hero_title: "O'zbekiston bo'ylab yugurish marafonlari va sport harakati",
+        hero_subtitle: "Shaxsiy kabinet oching, yaqinlashib kelayotgan marafonlarga ro'yxatdan o'ting, sovrinlarni kuzating va barcha hududlardagi sport majmualarini toping.",
+        hero_cta_primary: "Shaxsiy kabinet ochish",
+        hero_cta_secondary: "Marafonlar taqvimi",
+        slide1_title: "Toshkent Xalqaro Bahor Marafoni",
+        slide1_desc: "Yangi O'zbekiston bog'idan start oluvchi xalqaro darajadagi yugurish musobaqasi va umumiy 250 mln so'mlik mukofot jamg'armasi.",
+        slide2_title: "Samarkand Half Marathon — Registon yo'nalishi",
+        slide2_desc: "Tarixiy obidalar bo'ylab unutilmas yugurish trassasi va barcha finisherlar uchun maxsus esdalik medallari.",
+        slide3_title: "Farg'ona Vodiysi Salomatlik Yugurishi",
+        slide3_desc: "Oila va yoshlar uchun qulay masofalar, professional sport soatlari va qimmatbaho sovg'alar.",
+        slide4_title: "Zomin Tog' Ultra-Marafoni",
+        slide4_desc: "Dengiz sathidan 2000 metr balandlikdagi archazorlar oralab o'tadigan eng yirik trail-yugurish musobaqasi.",
+        sec_marathons_tag: "Taqvim 2026–2027",
+        sec_marathons_title: "Yaqinda bo'ladigan marafonlar",
+        filter_all: "Barchasi",
+        sec_prizes_tag: "Mukofot jamg'armasi",
+        sec_prizes_title: "Marafonlarda ajratilgan yutuqlar",
+        sec_prizes_desc: "Har bir masofa g'oliblari pul mukofotlari, homiylar sovg'alari va barcha marraga yetib kelgan ishtirokchilar maxsus medallar bilan taqdirlanadi.",
+        prize_1_title: "1-o'rin (Mutlaq g'olib)",
+        prize_1_desc: "Oltin kubok, chempionlik diplomi va xalqaro musobaqaga yo'llanma.",
+        prize_2_title: "2-o'rin (Kumush medal)",
+        prize_2_desc: "Kumush medal, professional yugurish krossovkasi va sertifikat.",
+        prize_3_title: "3-o'rin (Bronza medal)",
+        prize_3_desc: "Bronza medal, sport GPS-soati va homiylar vaucheri.",
+        prize_4_title: "Finisher to'plami",
+        prize_4_val: "Barcha ishtirokchilarga",
+        prize_4_desc: "Shaxsiy BIB raqami, rasmiy futbolka, elektron natija va finisher medali.",
+        sec_sports_tag: "O'zbekiston bo'ylab qidiruv",
+        sec_sports_title: "Boshqa sportlar",
+        sec_sports_desc: "Sport turini kiriting yoki tanlang — O'zbekistonning qaysi shahar va viloyatida nechta sport majmuasi hamda klub borligini ko'ring.",
+        all_regions: "Barcha shahar va viloyatlar (14)",
+        popular_sports: "Ommabop:",
+        sec_news_tag: "Dolzarb xabarlar",
+        sec_news_title: "Sport yangiliklari",
+        admin_title: "Platforma va foydalanuvchilar statistikasi",
+        admin_subtitle: "Barcha ro'yxatdan o'tgan ishtirokchilar, hududlar kesimidagi faollik va marafon ko'rsatkichlari.",
+        admin_back: "Saytga qaytish",
+        kpi_users: "Jami foydalanuvchilar",
+        kpi_runners: "Marafon ishtirokchilari",
+        kpi_distance: "Umumiy masofa (km)",
+        kpi_clubs: "Boshqa sportlar a'zolari",
+        chart_regions: "Hududlar bo'yicha foydalanuvchilar taqsimoti",
+        chart_distances: "Marafon masofalari bo'yicha ulush",
+        admin_table_title: "Barcha foydalanuvchilar ro'yxati",
+        footer_tagline: "O'zbekiston yugurish marafonlari va ommaviy sport platformasi — kayumov.uz",
+        creator_credit: "Platforma yaratuvchisi: Kayumov Sultonbek Rustamjonovich",
+        modal_auth_title: "Platformaga kirish",
+        modal_auth_desc: "Ma'lumotlaringizni kiriting — siz uchun shaxsiy kabinet va BIB yuguruvchi pasporti avtomatik yaratiladi.",
+        lbl_fname: "Ism",
+        lbl_lname: "Familiya",
+        lbl_phone: "Telefon nomer",
+        lbl_email: "Email manzil",
+        lbl_region: "Hudud",
+        btn_create_cabinet: "Shaxsiy kabinetga kirish",
+        cab_stat_marathons: "Marafonlar",
+        cab_stat_km: "Umumiy masofa",
+        cab_stat_clubs: "Sport klublar",
+        cab_my_marathons: "Ro'yxatdan o'tgan marafonlarim",
+        cab_my_clubs: "A'zo bo'lgan sport seksiyalarim",
+        btn_logout: "Chiqish",
+        btn_close: "Yopish",
+        join_btn: "Qatnashish",
+        joined_btn: "Ro'yxatdan o'tilgan"
+      },
+      en: {
+        nav_marathons: "Marathons",
+        nav_prizes: "Prizes",
+        nav_news: "News",
+        nav_other_sports: "Other Sports",
+        nav_admin: "Admin Panel",
+        btn_login: "Sign In / Cabinet",
+        hero_badge: "National Running & Sports Platform of Uzbekistan",
+        hero_title: "Running Marathons & Sports Movement Across Uzbekistan",
+        hero_subtitle: "Create your personal cabinet, register for upcoming marathons, explore prize pools, and find sports clubs across all 14 regions.",
+        hero_cta_primary: "Open Personal Cabinet",
+        hero_cta_secondary: "Marathon Calendar",
+        slide1_title: "Tashkent International Spring Marathon",
+        slide1_desc: "International road race starting from New Uzbekistan Park with a 250M UZS total prize pool.",
+        slide2_title: "Samarkand Half Marathon — Registan Route",
+        slide2_desc: "Scenic course past historic monuments with custom finisher medals for every participant.",
+        slide3_title: "Fergana Valley Health Run",
+        slide3_desc: "Accessible distances for families and youth with sports watches and sponsor rewards.",
+        slide4_title: "Zaamin Mountain Ultra-Marathon",
+        slide4_desc: "Premier trail race at 2,000m altitude through juniper forests in Jizzakh.",
+        sec_marathons_tag: "Calendar 2026–2027",
+        sec_marathons_title: "Upcoming Marathons",
+        filter_all: "All",
+        sec_prizes_tag: "Prize Pool",
+        sec_prizes_title: "Marathon Rewards & Prizes",
+        sec_prizes_desc: "Top finishers receive cash awards and sponsor gear, while every finisher earns an official medal.",
+        prize_1_title: "1st Place (Overall Winner)",
+        prize_1_desc: "Gold trophy, champion diploma, and international race entry.",
+        prize_2_title: "2nd Place (Silver Medal)",
+        prize_2_desc: "Silver medal, pro running shoes, and official certificate.",
+        prize_3_title: "3rd Place (Bronze Medal)",
+        prize_3_desc: "Bronze medal, GPS sports watch, and sponsor voucher.",
+        prize_4_title: "Finisher Pack",
+        prize_4_val: "For all finishers",
+        prize_4_desc: "Personal BIB number, official race tee, chip timing, and finisher medal.",
+        sec_sports_tag: "Search Across Uzbekistan",
+        sec_sports_title: "Other Sports",
+        sec_sports_desc: "Enter or pick a sport to see how many venues and clubs operate in every city and region of Uzbekistan.",
+        all_regions: "All Cities & Regions (14)",
+        popular_sports: "Popular:",
+        sec_news_tag: "Latest Updates",
+        sec_news_title: "Sports News",
+        admin_title: "Platform & User Statistics",
+        admin_subtitle: "Registered participants, regional activity breakdown, and marathon metrics.",
+        admin_back: "Back to Site",
+        kpi_users: "Total Users",
+        kpi_runners: "Marathon Runners",
+        kpi_distance: "Total Distance (km)",
+        kpi_clubs: "Other Sports Members",
+        chart_regions: "Users by Region",
+        chart_distances: "Share by Marathon Distance",
+        admin_table_title: "All Registered Users",
+        footer_tagline: "Uzbekistan Running Marathons & Public Sports Platform — kayumov.uz",
+        creator_credit: "Platform creator: Kayumov Sultonbek Rustamjonovich",
+        modal_auth_title: "Sign In to Platform",
+        modal_auth_desc: "Enter your details to automatically generate your personal cabinet and BIB runner passport.",
+        lbl_fname: "First Name",
+        lbl_lname: "Last Name",
+        lbl_phone: "Phone Number",
+        lbl_email: "Email Address",
+        lbl_region: "Region",
+        btn_create_cabinet: "Enter Personal Cabinet",
+        cab_stat_marathons: "Marathons",
+        cab_stat_km: "Total Distance",
+        cab_stat_clubs: "Sports Clubs",
+        cab_my_marathons: "My Registered Marathons",
+        cab_my_clubs: "My Joined Sports Clubs",
+        btn_logout: "Log Out",
+        btn_close: "Close",
+        join_btn: "Join Race",
+        joined_btn: "Registered"
+      },
+      ru: {
+        nav_marathons: "Марафоны",
+        nav_prizes: "Призы",
+        nav_news: "Новости",
+        nav_other_sports: "Другие виды спорта",
+        nav_admin: "Админ-панель",
+        btn_login: "Вход / Кабинет",
+        hero_badge: "Национальная беговая и спортивная платформа Узбекистана",
+        hero_title: "Беговые марафоны и спортивное движение по всему Узбекистану",
+        hero_subtitle: "Создайте личный кабинет, регистрируйтесь на ближайшие марафоны, следите за призами и находите спортивные секции во всех регионах.",
+        hero_cta_primary: "Открыть личный кабинет",
+        hero_cta_secondary: "Календарь марафонов",
+        slide1_title: "Ташкентский Международный Весенний Марафон",
+        slide1_desc: "Международный забег со стартом в парке «Новый Узбекистан» и призовым фондом 250 млн сумов.",
+        slide2_title: "Самаркандский Полумарафон — маршрут Регистан",
+        slide2_desc: "Живописная трасса вдоль исторических памятников и памятные медали каждому финишёру.",
+        slide3_title: "Забег здоровья Ферганской долины",
+        slide3_desc: "Удобные дистанции для всей семьи, спортивные часы и ценные призы.",
+        slide4_title: "Горный Ультрамарафон Заамин",
+        slide4_desc: "Крупнейший трейл-забег на высоте 2000 метров среди арчовых лесов Джизака.",
+        sec_marathons_tag: "Календарь 2026–2027",
+        sec_marathons_title: "Ближайшие марафоны",
+        filter_all: "Все",
+        sec_prizes_tag: "Призовой фонд",
+        sec_prizes_title: "Награды и призы марафонов",
+        sec_prizes_desc: "Победители дистанций получают денежные призы и подарки спонсоров, а каждый финишёр — медаль.",
+        prize_1_title: "1-е место (Абсолютный победитель)",
+        prize_1_desc: "Золотой кубок, диплом чемпиона и путёвка на международный старт.",
+        prize_2_title: "2-е место (Серебряная медаль)",
+        prize_2_desc: "Серебряная медаль, профессиональные кроссовки и сертификат.",
+        prize_3_title: "3-е место (Бронзовая медаль)",
+        prize_3_desc: "Бронзовая медаль, спортивные GPS-часы и ваучер спонсора.",
+        prize_4_title: "Пакет финишёра",
+        prize_4_val: "Всем участникам",
+        prize_4_desc: "Персональный номер BIB, футболка участника, хронометраж и медаль финишёра.",
+        sec_sports_tag: "Поиск по Узбекистану",
+        sec_sports_title: "Другие виды спорта",
+        sec_sports_desc: "Введите или выберите вид спорта — узнайте, сколько комплексов и клубов работает в каждом городе и области Узбекистана.",
+        all_regions: "Все города и области (14)",
+        popular_sports: "Популярные:",
+        sec_news_tag: "Актуальное",
+        sec_news_title: "Спортивные новости",
+        admin_title: "Статистика платформы и пользователей",
+        admin_subtitle: "Зарегистрированные участники, активность по регионам и показатели забегов.",
+        admin_back: "Назад на сайт",
+        kpi_users: "Всего пользователей",
+        kpi_runners: "Участники марафонов",
+        kpi_distance: "Общая дистанция (км)",
+        kpi_clubs: "Участники других видов спорта",
+        chart_regions: "Распределение пользователей по регионам",
+        chart_distances: "Доля по дистанциям марафонов",
+        admin_table_title: "Список всех пользователей",
+        footer_tagline: "Платформа беговых марафонов и массового спорта Узбекистана — kayumov.uz",
+        creator_credit: "Создатель платформы: Каюмов Султонбек Рустамжонович",
+        modal_auth_title: "Вход на платформу",
+        modal_auth_desc: "Введите свои данные — личный кабинет и паспорт бегуна BIB создадутся автоматически.",
+        lbl_fname: "Имя",
+        lbl_lname: "Фамилия",
+        lbl_phone: "Номер телефона",
+        lbl_email: "Email адрес",
+        lbl_region: "Регион",
+        btn_create_cabinet: "Войти в личный кабинет",
+        cab_stat_marathons: "Марафоны",
+        cab_stat_km: "Общая дистанция",
+        cab_stat_clubs: "Спортклубы",
+        cab_my_marathons: "Мои марафоны",
+        cab_my_clubs: "Мои спортивные секции",
+        btn_logout: "Выйти",
+        btn_close: "Закрыть",
+        join_btn: "Участвовать",
+        joined_btn: "Вы записаны"
+      }
+    };
+
+    let currentLang = 'uz';
+    let currentSlide = 0;
+
+    // --- MARATHONS DATA ---
+    const marathonsData = [
+      {
+        id: "tashkent-2027",
+        city: { uz: "Toshkent shahri", en: "Tashkent City", ru: "г. Ташкент" },
+        venue: { uz: "Yangi O'zbekiston bog'i", en: "New Uzbekistan Park", ru: "Парк «Новый Узбекистан»" },
+        title: { uz: "Tashkent International Marathon", en: "Tashkent International Marathon", ru: "Ташкентский Международный Марафон" },
+        date: "2027-03-21",
+        distances: ["42.2 km", "21.1 km", "10 km", "3 km"],
+        maxKm: 42.2,
+        category: "full",
+        prize: "250 000 000 UZS"
+      },
+      {
+        id: "samarkand-2027",
+        city: { uz: "Samarqand", en: "Samarkand", ru: "Самарканд" },
+        venue: { uz: "Registon maydoni", en: "Registan Square", ru: "Площадь Регистан" },
+        title: { uz: "Samarkand Half Marathon", en: "Samarkand Half Marathon", ru: "Самаркандский Полумарафон" },
+        date: "2027-04-11",
+        distances: ["21.1 km", "10 km", "5 km"],
+        maxKm: 21.1,
+        category: "half",
+        prize: "140 000 000 UZS"
+      },
+      {
+        id: "fergana-2027",
+        city: { uz: "Farg'ona", en: "Fergana", ru: "Фергана" },
+        venue: { uz: "Markaziy istirohat bog'i", en: "Central Park", ru: "Центральный парк" },
+        title: { uz: "Fergana Valley Run", en: "Fergana Valley Run", ru: "Забег Ферганской долины" },
+        date: "2027-04-25",
+        distances: ["10 km", "5 km", "3 km"],
+        maxKm: 10,
+        category: "short",
+        prize: "75 000 000 UZS"
+      },
+      {
+        id: "bukhara-2027",
+        city: { uz: "Buxoro", en: "Bukhara", ru: "Бухара" },
+        venue: { uz: "Labi Hovuz majmuasi", en: "Lyabi-Hauz Complex", ru: "Комплекс Ляби-Хауз" },
+        title: { uz: "Bukhara Night Race", en: "Bukhara Night Race", ru: "Ночной забег Бухары" },
+        date: "2027-05-09",
+        distances: ["21.1 km", "10 km", "5 km"],
+        maxKm: 21.1,
+        category: "half",
+        prize: "110 000 000 UZS"
+      },
+      {
+        id: "khiva-2027",
+        city: { uz: "Xorazm (Xiva)", en: "Khorezm (Khiva)", ru: "Хорезм (Хива)" },
+        venue: { uz: "Ichan Qal'a darvozasi", en: "Itchan Kala Gate", ru: "Ворота Ичан-Калы" },
+        title: { uz: "Khiva Silk Road Run", en: "Khiva Silk Road Run", ru: "Забег Шёлкового пути в Хиве" },
+        date: "2027-05-23",
+        distances: ["10 km", "5 km"],
+        maxKm: 10,
+        category: "short",
+        prize: "65 000 000 UZS"
+      },
+      {
+        id: "zaamin-2027",
+        city: { uz: "Jizzax (Zomin)", en: "Jizzakh (Zaamin)", ru: "Джизак (Заамин)" },
+        venue: { uz: "Zomin milliy tabiat bog'i", en: "Zaamin National Park", ru: "Национальный парк Заамин" },
+        title: { uz: "Zaamin Ultra Trail 50K", en: "Zaamin Ultra Trail 50K", ru: "Заамин Ультра Трейл 50К" },
+        date: "2027-06-12",
+        distances: ["50 km", "21.1 km", "10 km"],
+        maxKm: 50,
+        category: "full",
+        prize: "180 000 000 UZS"
+      }
+    ];
+
+    // --- OTHER SPORTS REGIONAL DATA (ALL 14 REGIONS OF UZBEKISTAN) ---
+    const regionalSportsData = [
+      { region: "Toshkent shahri", sports: { Futbol: 68, Suzish: 42, Dzyudo: 39, Tennis: 31, Basketbol: 29, Velosport: 18 }, mainHub: "Bunyodkor & Humo Sport Majmualari" },
+      { region: "Samarqand", sports: { Futbol: 44, Suzish: 21, Dzyudo: 28, Tennis: 14, Basketbol: 16, Velosport: 12 }, mainHub: "Dinamo & Samarqand Olimpiya Zaxiralari" },
+      { region: "Farg'ona", sports: { Futbol: 49, Suzish: 24, Dzyudo: 31, Tennis: 15, Basketbol: 18, Velosport: 14 }, mainHub: "Istiqlol Sport Majmuasi & Farg'ona Arena" },
+      { region: "Andijon", sports: { Futbol: 41, Suzish: 18, Dzyudo: 26, Tennis: 11, Basketbol: 14, Velosport: 9 }, mainHub: "Bobur Arena & Andijon Suv Sporti Saroyi" },
+      { region: "Namangan", sports: { Futbol: 38, Suzish: 17, Dzyudo: 24, Tennis: 10, Basketbol: 13, Velosport: 8 }, mainHub: "Navbahor & Pahlavon Sport Majmuasi" },
+      { region: "Buxoro", sports: { Futbol: 33, Suzish: 16, Dzyudo: 22, Tennis: 12, Basketbol: 11, Velosport: 10 }, mainHub: "Buxoro Sport Majmuasi & Semurg'" },
+      { region: "Xorazm", sports: { Futbol: 29, Suzish: 14, Dzyudo: 20, Tennis: 8, Basketbol: 10, Velosport: 7 }, mainHub: "Urganch Olimpiya Zaxiralari Kolleji" },
+      { region: "Qashqadaryo", sports: { Futbol: 36, Suzish: 15, Dzyudo: 25, Tennis: 9, Basketbol: 12, Velosport: 8 }, mainHub: "Qarshi Markaziy Stadioni & Geolog" },
+      { region: "Surxondaryo", sports: { Futbol: 31, Suzish: 12, Dzyudo: 27, Tennis: 7, Basketbol: 9, Velosport: 6 }, mainHub: "Termiz Alpomish Sport Saroyi" },
+      { region: "Jizzax", sports: { Futbol: 26, Suzish: 11, Dzyudo: 18, Tennis: 7, Basketbol: 9, Velosport: 11 }, mainHub: "So'g'diyona Sport Majmuasi" },
+      { region: "Sirdaryo", sports: { Futbol: 21, Suzish: 9, Dzyudo: 14, Tennis: 5, Basketbol: 7, Velosport: 5 }, mainHub: "Guliston Alpomish Sport Majmuasi" },
+      { region: "Navoiy", sports: { Futbol: 25, Suzish: 14, Dzyudo: 16, Tennis: 9, Basketbol: 10, Velosport: 8 }, mainHub: "Sug'diyona & Delfin Suv Havzasi" },
+      { region: "Toshkent viloyati", sports: { Futbol: 45, Suzish: 20, Dzyudo: 25, Tennis: 13, Basketbol: 15, Velosport: 14 }, mainHub: "Chirchiq Olimpiya Zaxiralari Majmuasi" },
+      { region: "Qoraqalpog'iston", sports: { Futbol: 28, Suzish: 13, Dzyudo: 21, Tennis: 7, Basketbol: 11, Velosport: 6 }, mainHub: "Nukus Turon & Olimpiya Majmuasi" }
+    ];
+
+    // --- NEWS DATA ---
+    const newsData = [
+      {
+        date: "14.12.2026",
+        tag: { uz: "Yengil atletika", en: "Athletics", ru: "Лёгкая атлетика" },
+        title: {
+          uz: "O'zbekiston yugurish klublari uchun yagona elektron BIB tizimi ishga tushdi",
+          en: "Unified electronic BIB timing system launched for Uzbekistan running clubs",
+          ru: "Запущена единая электронная система BIB для беговых клубов Узбекистана"
+        },
+        desc: {
+          uz: "Endi har bir ishtirokchi bitta shaxsiy kabinet orqali barcha viloyatlardagi marafon natijalarini kuzatib borishi mumkin.",
+          en: "Participants can now track race results across all regions from a single personal cabinet.",
+          ru: "Теперь каждый участник может отслеживать результаты марафонов во всех регионах в едином кабинете."
+        }
+      },
+      {
+        date: "10.12.2026",
+        tag: { uz: "Dzyudo va Sport", en: "Judo & Sports", ru: "Дзюдо и Спорт" },
+        title: {
+          uz: "Hududlarda yoshlar uchun 40 dan ortiq yangi sport seksiyalari ochildi",
+          en: "Over 40 new youth sports sections opened across regions",
+          ru: "В регионах открыто более 40 новых молодёжных спортивных секций"
+        },
+        desc: {
+          uz: "Farg'ona, Samarqand va Toshkent viloyatlarida dzyudo, suzish va yugurish to'garaklariga qabul boshlandi.",
+          en: "Enrollment has opened for judo, swimming, and running clubs in Fergana, Samarkand, and Tashkent regions.",
+          ru: "Открыт набор в секции дзюдо, плавания и бега в Ферганской, Самаркандской и Ташкентской областях."
+        }
+      },
+      {
+        date: "05.12.2026",
+        tag: { uz: "Tayyorgarlik", en: "Training", ru: "Подготовка" },
+        title: {
+          uz: "21.1 km yarim marafonga 8 haftalik bepul tayyorgarlik rejasi e'lon qilindi",
+          en: "8-week free training plan for the 21.1 km half marathon released",
+          ru: "Опубликован бесплатный 8-недельный план подготовки к полумарафону 21,1 км"
+        },
+        desc: {
+          uz: "Mutaxassislar boshlovchi yuguruvchilar uchun yurak urishi zonalari va to'g'ri tiklanish bo'yicha tavsiyalar berdi.",
+          en: "Coaches shared heart-rate zone guidelines and recovery tips for beginner runners.",
+          ru: "Тренеры поделились рекомендациями по пульсовым зонам и восстановлению для начинающих бегунов."
+        }
+      }
+    ];
+
+    // --- DEMO + REGISTERED USERS FOR ADMIN PANEL ---
+    const defaultDemoUsers = [
+      { bib: "UZ-1001", firstName: "Sultonbek", lastName: "Kayumov", phone: "+998 90 123 45 67", email: "sultonbek@kayumov.uz", region: "Farg'ona", marathon: "Tashkent International Marathon", km: 21.1, status: "Tasdiqlangan" },
+      { bib: "UZ-1002", firstName: "Azizbek", lastName: "Tursunov", phone: "+998 91 345 67 89", email: "azizbek@mail.uz", region: "Toshkent shahri", marathon: "Tashkent International Marathon", km: 42.2, status: "Tasdiqlangan" },
+      { bib: "UZ-1003", firstName: "Madina", lastName: "Karimova", phone: "+998 93 555 12 34", email: "madina.k@gmail.com", region: "Samarqand", marathon: "Samarkand Half Marathon", km: 21.1, status: "Tasdiqlangan" },
+      { bib: "UZ-1004", firstName: "Javohir", lastName: "Raximov", phone: "+998 94 777 88 99", email: "javohir.r@yandex.ru", region: "Andijon", marathon: "Fergana Valley Run", km: 10, status: "Tasdiqlangan" },
+      { bib: "UZ-1005", firstName: "Nilufar", lastName: "Ergasheva", phone: "+998 97 222 33 44", email: "nilufar@inbox.uz", region: "Buxoro", marathon: "Bukhara Night Race", km: 10, status: "Kutilmoqda" },
+      { bib: "UZ-1006", firstName: "Sardor", lastName: "Nazarov", phone: "+998 99 888 11 22", email: "sardor.n@mail.uz", region: "Jizzax", marathon: "Zaamin Ultra Trail 50K", km: 50, status: "Tasdiqlangan" },
+      { bib: "UZ-1007", firstName: "Dilshod", lastName: "Xolmatov", phone: "+998 90 444 55 66", email: "dilshod@uzbek.uz", region: "Namangan", marathon: "Fergana Valley Run", km: 5, status: "Tasdiqlangan" },
+      { bib: "UZ-1008", firstName: "Zarina", lastName: "Qodirova", phone: "+998 95 612 34 56", email: "zarina.q@gmail.com", region: "Xorazm", marathon: "Khiva Silk Road Run", km: 10, status: "Kutilmoqda" }
+    ];
+
+    function getAllUsers() {
+      const stored = JSON.parse(localStorage.getItem('runuz_all_users') || 'null');
+      if (!stored) {
+        localStorage.setItem('runuz_all_users', JSON.stringify(defaultDemoUsers));
+        return defaultDemoUsers;
+      }
+      return stored;
+    }
+
+    function getCurrentUser() {
+      return JSON.parse(localStorage.getItem('runuz_current_user') || 'null');
+    }
+
+    // --- CAROUSEL LOGIC ---
+    function updateCarousel() {
+      const track = document.getElementById('carouselTrack');
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      const dots = document.querySelectorAll('.slide-dot');
+      dots.forEach((dot, idx) => {
+        if (idx === currentSlide) {
+          dot.classList.remove('w-2.5', 'bg-white/50');
+          dot.classList.add('w-6', 'bg-white');
+        } else {
+          dot.classList.remove('w-6', 'bg-white');
+          dot.classList.add('w-2.5', 'bg-white/50');
+        }
+      });
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % 4;
+      updateCarousel();
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + 4) % 4;
+      updateCarousel();
+    }
+
+    function goToSlide(idx) {
+      currentSlide = idx;
+      updateCarousel();
+    }
+
+    setInterval(nextSlide, 5000);
+
+    // --- LANGUAGE SWITCHING ---
+    function setLanguage(lang) {
+      currentLang = lang;
+      ['uz', 'en', 'ru'].forEach(l => {
+        const btn = document.getElementById(`lang-${l}`);
+        if (l === lang) {
+          btn.classList.add('tab-active');
+          btn.classList.remove('text-slate-600');
+        } else {
+          btn.classList.remove('tab-active');
+          btn.classList.add('text-slate-600');
+        }
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      updateHeaderUserState();
+      renderMarathons(currentMarathonFilter);
+      renderOtherSports();
+      renderNews();
+    }
+
+    // --- VIEW SWITCHER (MAIN vs ADMIN) ---
+    function switchView(view) {
+      const mainView = document.getElementById('mainView');
+      const adminView = document.getElementById('adminView');
+      if (view === 'admin') {
+        mainView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        renderAdminDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        adminView.classList.add('hidden');
+        mainView.classList.remove('hidden');
+      }
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    // --- RENDER MARATHONS ---
+    let currentMarathonFilter = 'all';
+
+    function filterMarathons(cat) {
+      currentMarathonFilter = cat;
+      document.querySelectorAll('.m-filter').forEach(btn => {
+        if (btn.getAttribute('data-filter') === cat) {
+          btn.className = "m-filter px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-teal-700 text-white";
+        } else {
+          btn.className = "m-filter px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200";
+        }
+      });
+      renderMarathons(cat);
+    }
+
+    function renderMarathons(filter = 'all') {
+      const grid = document.getElementById('marathonsGrid');
+      const user = getCurrentUser();
+      const joinedIds = user ? (user.marathons || []).map(m => m.id) : [];
+
+      const list = filter === 'all' ? marathonsData : marathonsData.filter(m => m.category === filter);
+
+      grid.innerHTML = list.map(m => {
+        const isJoined = joinedIds.includes(m.id);
+        return `
+          <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 flex flex-col justify-between hover:border-teal-600/50 transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-xs font-semibold text-teal-700 mb-2">
+                <span>${m.city[currentLang]}</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700">${m.date}</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-slate-900">${m.title[currentLang]}</h3>
+              <p class="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span>${m.venue[currentLang]}</span>
+              </p>
+
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                ${m.distances.map(d => `<span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700">${d}</span>`).join('')}
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
+              <div>
+                <span class="block text-[10px] uppercase font-semibold text-slate-400">Mukofot</span>
+                <span class="text-xs font-extrabold text-slate-900">${m.prize}</span>
+              </div>
+              <button onclick="joinMarathon('${m.id}')" class="px-4 py-2 rounded-xl text-xs font-semibold transition ${isJoined ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-teal-700 hover:bg-teal-800 text-white'}">
+                ${isJoined ? translations[currentLang].joined_btn : translations[currentLang].join_btn}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- OTHER SPORTS REGIONAL SEARCH ---
+    function quickSelectSport(sportName) {
+      document.getElementById('sportSearchInput').value = sportName;
+      renderOtherSports();
+    }
+
+    function renderOtherSports() {
+      const query = document.getElementById('sportSearchInput').value.trim();
+      const selectedRegion = document.getElementById('regionFilterSelect').value;
+      const grid = document.getElementById('otherSportsGrid');
+      const banner = document.getElementById('sportsSummaryBanner');
+
+      const filteredRegions = selectedRegion === 'all'
+        ? regionalSportsData
+        : regionalSportsData.filter(r => r.region === selectedRegion);
+
+      let totalVenues = 0;
+      let matchingRegionsCount = 0;
+
+      const cardsHtml = filteredRegions.map(item => {
+        const sportEntries = Object.entries(item.sports);
+        let matchedEntries = sportEntries;
+
+        if (query.length > 0) {
+          matchedEntries = sportEntries.filter(([name]) =>
+            name.toLowerCase().includes(query.toLowerCase())
+          );
+        }
+
+        const regionSum = matchedEntries.reduce((acc, [, count]) => acc + count, 0);
+        if (regionSum > 0) {
+          totalVenues += regionSum;
+          matchingRegionsCount++;
+        }
+
+        if (query.length > 0 && regionSum === 0) return '';
+
+        return `
+          <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-bold text-base text-slate-900">${item.region}</h3>
+                <span class="px-2.5 py-1 rounded-lg bg-teal-700 text-white text-xs font-bold">${regionSum} ta joy</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">${item.mainHub}</p>
+
+              <div class="mt-3 flex flex-wrap gap-1.5">
+                ${matchedEntries.map(([sName, count]) => `
+                  <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs text-slate-700">
+                    <strong class="text-teal-700">${sName}:</strong> ${count}
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+
+            <button onclick="joinSportClub('${item.region}', '${query || matchedEntries[0]?.[0] || 'Sport'}')" class="mt-4 w-full py-2 rounded-xl bg-white hover:bg-teal-700 hover:text-white text-teal-800 border border-teal-200 text-xs font-semibold transition">
+              + Seksiya tanlash
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      grid.innerHTML = cardsHtml || `<div class="col-span-full text-center py-8 text-sm text-slate-500">Kiritilgan sport turi bo'yicha ma'lumot topilmadi. Boshqa nom kiriting (masalan: Futbol, Suzish, Dzyudo).</div>`;
+
+      const labelSport = query ? `"${query}"` : "Barcha sport turlari";
+      banner.innerHTML = `
+        <span>Qidiruv natijasi: <strong>${labelSport}</strong> — O'zbekiston bo'ylab <strong>${matchingRegionsCount} ta hududda</strong> jami <strong>${totalVenues} ta</strong> sport majmuasi va klub mavjud.</span>
+      `;
+    }
+
+    // --- RENDER NEWS ---
+    function renderNews() {
+      const grid = document.getElementById('newsGrid');
+      grid.innerHTML = newsData.map(n => `
+        <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs mb-3">
+              <span class="px-2.5 py-0.5 rounded-md bg-teal-50 text-teal-800 font-semibold">${n.tag[currentLang]}</span>
+              <span class="text-slate-400">${n.date}</span>
+            </div>
+            <h3 class="font-bold text-base text-slate-900 leading-snug">${n.title[currentLang]}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">${n.desc[currentLang]}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // --- AUTH & PERSONAL CABINET ---
+    function openAuthOrCabinet() {
+      const user = getCurrentUser();
+      if (user) {
+        renderCabinet();
+        document.getElementById('cabinetModal').classList.remove('hidden');
+      } else {
+        document.getElementById('authModal').classList.remove('hidden');
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const firstName = document.getElementById('regFirstName').value.trim();
+      const lastName = document.getElementById('regLastName').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const region = document.getElementById('regRegion').value;
+
+      const bibNum = "UZ-" + Math.floor(1010 + Math.random() * 8900);
+      const user = {
+        bib: bibNum,
+        firstName,
+        lastName,
+        phone,
+        email,
+        region,
+        marathons: [],
+        clubs: []
+      };
+
+      localStorage.setItem('runuz_current_user', JSON.stringify(user));
+
+      // Also save to global users list for Admin Panel
+      const allUsers = getAllUsers();
+      allUsers.unshift({
+        bib: bibNum,
+        firstName,
+        lastName,
+        phone,
+        email,
+        region,
+        marathon: "Yangi a'zo",
+        km: 0,
+        status: "Tasdiqlangan"
+      });
+      localStorage.setItem('runuz_all_users', JSON.stringify(allUsers));
+
+      closeModal('authModal');
+      updateHeaderUserState();
+      renderCabinet();
+      document.getElementById('cabinetModal').classList.remove('hidden');
+      showToast(`Xush kelibsiz, ${firstName}! Shaxsiy kabinetingiz yaratildi (${bibNum}).`);
+    }
+
+    function updateHeaderUserState() {
+      const user = getCurrentUser();
+      const label = document.getElementById('authHeaderText');
+      if (user) {
+        label.textContent = `${user.firstName} (${user.bib})`;
+      } else {
+        label.textContent = translations[currentLang].btn_login;
+      }
+    }
+
+    function joinMarathon(marathonId) {
+      const user = getCurrentUser();
+      if (!user) {
+        document.getElementById('authModal').classList.remove('hidden');
+        showToast("Marafonga yozilish uchun avval shaxsiy kabinetga kiring.");
+        return;
+      }
+
+      const m = marathonsData.find(item => item.id === marathonId);
+      if (!m) return;
+
+      user.marathons = user.marathons || [];
+      if (user.marathons.some(item => item.id === marathonId)) {
+        showToast("Siz ushbu marafonga allaqachon ro'yxatdan o'tgansiz.");
+        return;
+      }
+
+      user.marathons.push({
+        id: m.id,
+        title: m.title[currentLang],
+        date: m.date,
+        km: m.maxKm
+      });
+      localStorage.setItem('runuz_current_user', JSON.stringify(user));
+
+      // Update user record in admin list
+      const allUsers = getAllUsers();
+      const idx = allUsers.findIndex(u => u.bib === user.bib);
+      if (idx !== -1) {
+        allUsers[idx].marathon = m.title.uz;
+        allUsers[idx].km = (allUsers[idx].km || 0) + m.maxKm;
+        localStorage.setItem('runuz_all_users', JSON.stringify(allUsers));
+      }
+
+      renderMarathons(currentMarathonFilter);
+      showToast(`${m.title[currentLang]} marafoniga muvaffaqiyatli yozildingiz!`);
+    }
+
+    function joinSportClub(region, sportName) {
+      const user = getCurrentUser();
+      if (!user) {
+        document.getElementById('authModal').classList.remove('hidden');
+        showToast("Sport seksiyasiga yozilish uchun avval shaxsiy kabinetga kiring.");
+        return;
+      }
+
+      user.clubs = user.clubs || [];
+      const entry = `${region} — ${sportName}`;
+      if (!user.clubs.includes(entry)) {
+        user.clubs.push(entry);
+        localStorage.setItem('runuz_current_user', JSON.stringify(user));
+      }
+      showToast(`${entry} seksiyasi shaxsiy kabinetingizga qo'shildi!`);
+    }
+
+    function renderCabinet() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      document.getElementById('cabFullName').textContent = `${user.firstName} ${user.lastName}`;
+      document.getElementById('cabContact').textContent = `${user.phone} • ${user.email}`;
+      document.getElementById('cabRegionBadge').textContent = user.region;
+      document.getElementById('cabBib').textContent = user.bib;
+
+      const marathons = user.marathons || [];
+      const clubs = user.clubs || [];
+      const totalKm = marathons.reduce((sum, m) => sum + (m.km || 0), 0);
+
+      document.getElementById('cabMarathonCount').textContent = marathons.length;
+      document.getElementById('cabTotalKm').textContent = `${totalKm} km`;
+      document.getElementById('cabClubCount').textContent = clubs.length;
+
+      const mList = document.getElementById('cabMarathonsList');
+      mList.innerHTML = marathons.length
+        ? marathons.map(m => `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+              <div>
+                <p class="font-bold text-slate-900 text-xs sm:text-sm">${m.title}</p>
+                <span class="text-xs text-slate-500">${m.date}</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-teal-50 text-teal-800 text-xs font-bold">${m.km} km</span>
+            </div>
+          `).join('')
+        : `<p class="text-xs text-slate-400">Hozircha marafon tanlanmagan.</p>`;
+
+      const cList = document.getElementById('cabClubsList');
+      cList.innerHTML = clubs.length
+        ? clubs.map(c => `
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700">${c}</div>
+          `).join('')
+        : `<p class="text-xs text-slate-400">Hozircha sport seksiyasi tanlanmagan.</p>`;
+    }
+
+    function logoutUser() {
+      localStorage.removeItem('runuz_current_user');
+      closeModal('cabinetModal');
+      updateHeaderUserState();
+      renderMarathons(currentMarathonFilter);
+      showToast("Kabinetdan chiqildi.");
+    }
+
+    // --- ADMIN PANEL RENDERING ---
+    function renderAdminDashboard() {
+      const users = getAllUsers();
+      const searchQ = (document.getElementById('adminSearchInput')?.value || '').toLowerCase();
+      const statusF = document.getElementById('adminStatusFilter')?.value || 'all';
+
+      // KPI Calculations
+      const totalUsers = users.length;
+      const activeRunners = users.filter(u => u.status === 'Tasdiqlangan').length;
+      const totalKm = users.reduce((sum, u) => sum + Number(u.km || 0), 0);
+      const sportMembers = regionalSportsData.reduce((sum, r) => sum + Object.values(r.sports).reduce((a, b) => a + b, 0), 0);
+
+      document.getElementById('kpiTotalUsers').textContent = totalUsers;
+      document.getElementById('kpiActiveRunners').textContent = activeRunners;
+      document.getElementById('kpiTotalKm').textContent = `${totalKm.toFixed(1)} km`;
+      document.getElementById('kpiSportMembers').textContent = sportMembers;
+
+      // Region Bars
+      const regionCounts = {};
+      users.forEach(u => {
+        regionCounts[u.region] = (regionCounts[u.region] || 0) + 1;
+      });
+      const regionBars = document.getElementById('regionBarsContainer');
+      regionBars.innerHTML = Object.entries(regionCounts)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 6)
+        .map(([reg, count]) => {
+          const pct = Math.round((count / totalUsers) * 100);
+          return `
+            <div>
+              <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                <span>${reg}</span>
+                <span>${count} ta (${pct}%)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full bg-teal-700 rounded-full" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+      // Distance Bars
+      const distGroups = [
+        { label: "3–10 km (Qisqa masofa)", count: users.filter(u => u.km > 0 && u.km <= 10).length },
+        { label: "21.1 km (Yarim marafon)", count: users.filter(u => u.km > 10 && u.km <= 21.1).length },
+        { label: "42.2+ km (To'liq va Ultra)", count: users.filter(u => u.km > 21.1).length }
+      ];
+      document.getElementById('distanceBarsContainer').innerHTML = distGroups.map(g => {
+        const pct = totalUsers ? Math.round((g.count / totalUsers) * 100) : 0;
+        return `
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+              <span>${g.label}</span>
+              <span>${g.count} kishi (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+              <div class="h-full bg-slate-700 rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Filtered Table
+      const filtered = users.filter(u => {
+        const matchesSearch =
+          `${u.firstName} ${u.lastName}`.toLowerCase().includes(searchQ) ||
+          u.bib.toLowerCase().includes(searchQ) ||
+          u.phone.toLowerCase().includes(searchQ) ||
+          u.region.toLowerCase().includes(searchQ);
+        const matchesStatus = statusF === 'all' || u.status === statusF;
+        return matchesSearch && matchesStatus;
+      });
+
+      const tbody = document.getElementById('adminUsersTableBody');
+      tbody.innerHTML = filtered.map(u => `
+        <tr class="hover:bg-slate-50/80">
+          <td class="py-3 px-4 font-bold text-teal-700 text-xs">${u.bib}</td>
+          <td class="py-3 px-4 font-semibold text-slate-900">${u.firstName} ${u.lastName}</td>
+          <td class="py-3 px-4 text-xs text-slate-600">
+            <div>${u.phone}</div>
+            <div class="text-slate-400">${u.email}</div>
+          </td>
+          <td class="py-3 px-4 text-xs font-medium text-slate-700">${u.region}</td>
+          <td class="py-3 px-4 text-xs text-slate-700">
+            <div class="font-semibold">${u.marathon}</div>
+            <div class="text-slate-400">${u.km} km</div>
+          </td>
+          <td class="py-3 px-4">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${u.status === 'Tasdiqlangan' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}">
+              ${u.status}
+            </span>
+          </td>
+          <td class="py-3 px-4 text-right">
+            <button onclick="toggleUserStatus('${u.bib}')" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-teal-700 hover:text-white text-slate-700 text-xs font-semibold transition">
+              O'zgartirish
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function toggleUserStatus(bib) {
+      const users = getAllUsers();
+      const idx = users.findIndex(u => u.bib === bib);
+      if (idx !== -1) {
+        users[idx].status = users[idx].status === 'Tasdiqlangan' ? 'Kutilmoqda' : 'Tasdiqlangan';
+        localStorage.setItem('runuz_all_users', JSON.stringify(users));
+        renderAdminDashboard();
+        showToast(`${bib} holati yangilandi.`);
+      }
+    }
+
+    function exportUsersCSV() {
+      const users = getAllUsers();
+      const headers = ["BIB", "Ism", "Familiya", "Telefon", "Email", "Hudud", "Marafon", "Masofa_km", "Holat"];
+      const rows = users.map(u => [u.bib, u.firstName, u.lastName, u.phone, u.email, u.region, u.marathon, u.km, u.status]);
+      const csvContent = "data:text/csv;charset=utf-8," + [headers, ...rows].map(e => e.join(",")).join("
+");
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", "kayumov_uz_users.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // --- TOAST ---
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3500);
+    }
+
+    // --- INITIALIZE ---
+    window.addEventListener('DOMContentLoaded', () => {
+      updateHeaderUserState();
+      renderMarathons('all');
+      renderOtherSports();
+      renderNews();
+    });
+  </script>
+</body>
+</html>
